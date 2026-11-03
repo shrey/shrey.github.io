@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shrey Dubey</title>
+<meta name="description" content="Shrey Dubey: engineer working on distributed storage, trading infrastructure and exchange brokerage, and a Codeforces Candidate Master.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+  :root {
+    color-scheme: light;
+    --ground: #F3F1EB;
+    --surface: #EAE8E0;
+    --ink: #1B2420;
+    --muted: #5D6861;
+    --faint: #8C958F;
+    --rule: #D9D7CD;
+    --green: #22402E;
+    --green-soft: #DCE3D9;
+    --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+    --sans: "Geist", -apple-system, "Segoe UI", system-ui, sans-serif;
+    --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    /* codeforces tiers, matted down to sit on paper */
+    --t-newbie: #B4B6B2; --t-pupil: #9FBF9A; --t-specialist: #93C2BC; --t-expert: #9AAED3;
+    --t-cm: #B79BC4; --t-master: #DDB98A; --t-gm: #D99A92;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font: 400 16px/1.65 var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration-color: var(--rule); text-underline-offset: 3px; transition: color .2s, text-decoration-color .2s; }
+  a:hover { color: var(--green); text-decoration-color: var(--green); }
+  a:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; border-radius: 2px; }
+  ::selection { background: var(--green); color: var(--ground); }
+
+  .wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding-inline: clamp(20px, 5vw, 56px);
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(40px, 7vw, 104px);
+  }
+
+  /* ——— left rail ——— */
+  .rail {
+    align-self: start;
+    padding-block: 72px 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  @media (min-height: 900px) and (min-width: 861px) {
+    .rail { position: sticky; top: env(safe-area-inset-top, 0px); }
+  }
+  .portrait {
+    width: 100%;
+    height: auto;
+    max-width: 280px;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    display: block;
+    border-radius: 2px;
+    filter: saturate(.82) contrast(.98);
+  }
+  h1 {
+    font: 400 clamp(44px, 5.4vw, 64px)/1 var(--serif);
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+  h1 em { font-style: italic; color: var(--green); }
+  .role {
+    margin: 10px 0 0;
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 34ch;
+  }
+  nav ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  nav a {
+    font: 500 11.5px/1 var(--mono);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--faint);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding-block: 4px;
+  }
+  nav a::before { content: ""; width: 20px; height: 1px; background: currentColor; transition: width .25s; }
+  nav a:hover, nav a.on { color: var(--green); }
+  nav a:hover::before, nav a.on::before { width: 44px; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; }
+  .links a { color: var(--muted); }
+
+  /* ——— content ——— */
+  main { padding-block: 72px 96px; display: grid; gap: 88px; min-width: 0; }
+  section { scroll-margin-top: 48px; }
+  h2 {
+    font: 500 11.5px/1 var(--mono);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin: 0 0 28px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  h2::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+  .lede {
+    font: 400 clamp(22px, 2.4vw, 27px)/1.4 var(--serif);
+    margin: 0 0 20px;
+    text-wrap: balance;
+    color: var(--ink);
+  }
+  .lede em { color: var(--green); }
+  p { margin: 0 0 14px; max-width: 62ch; color: var(--muted); }
+  p strong { color: var(--ink); font-weight: 500; }
+
+  /* experience */
+  .jobs { display: grid; gap: 44px; }
+  .job { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 4px 24px; }
+  .when { font: 400 12.5px/1.9 var(--mono); color: var(--faint); font-variant-numeric: tabular-nums; }
+  .job h3 { font: 500 17px/1.4 var(--sans); margin: 0; }
+  .job h3 span { color: var(--muted); font-weight: 400; }
+  .job .team { font: 400 italic 16px/1.4 var(--serif); color: var(--green); margin: 2px 0 10px; }
+  .job ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+  .job li { color: var(--muted); font-size: 15px; padding-left: 18px; position: relative; max-width: 62ch; }
+  .job li::before { content: ""; position: absolute; left: 0; top: .82em; width: 8px; height: 1px; background: var(--faint); }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .tags span { font: 400 11.5px/1 var(--mono); padding: 6px 9px; border-radius: 999px; background: var(--green-soft); color: var(--green); }
+
+  /* competitive programming */
+  .rating { margin: 6px 0 36px; }
+  .rating-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-bottom: 18px; }
+  .big { font: 400 clamp(52px, 7vw, 76px)/.9 var(--serif); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .big small { font: 400 13px/1 var(--mono); color: var(--muted); letter-spacing: .04em; margin-left: 10px; vertical-align: middle; }
+  .rank { font: 400 italic 20px/1.2 var(--serif); color: var(--muted); }
+  .scale { position: relative; height: 10px; display: flex; border-radius: 2px; overflow: visible; }
+  .scale i { display: block; height: 100%; }
+  .scale i:first-child { border-radius: 2px 0 0 2px; }
+  .scale i:last-of-type { border-radius: 0 2px 2px 0; }
+  .mark { position: absolute; top: -7px; bottom: -7px; width: 2px; background: var(--ink); }
+  .mark.cur { background: var(--faint); width: 1px; top: -4px; bottom: -4px; }
+  .ticks { position: relative; height: 34px; font: 400 11px/1 var(--mono); color: var(--faint); font-variant-numeric: tabular-nums; }
+  .ticks span { position: absolute; top: 12px; transform: translateX(-50%); white-space: nowrap; }
+  .ticks span:first-child { transform: none; }
+  .ticks span:last-child { transform: translateX(-100%); }
+  .legend { font: 400 12px/1.5 var(--mono); color: var(--faint); display: flex; flex-wrap: wrap; gap: 4px 18px; }
+  .legend b { font-weight: 400; color: var(--ink); }
+
+  .feats { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+  .feats li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: baseline; padding-block: 14px; border-bottom: 1px solid var(--rule); font-size: 15px; }
+  .feats .v { font: 400 13px/1.4 var(--mono); color: var(--green); text-align: right; font-variant-numeric: tabular-nums; }
+  .feats .s { color: var(--faint); font-size: 13px; }
+
+  /* education */
+  .edu { display: grid; gap: 22px; }
+  .edu > div { display: grid; grid-template-columns: 112px minmax(0, 1fr) auto; gap: 4px 24px; align-items: baseline; }
+  .edu h3 { font: 500 16px/1.4 var(--sans); margin: 0; }
+  .edu .sub { color: var(--muted); font-size: 14px; }
+  .edu .v { font: 400 13px/1 var(--mono); color: var(--green); font-variant-numeric: tabular-nums; }
+
+  .contact .lede { margin-bottom: 18px; }
+  .mail { font: 400 clamp(22px, 3vw, 30px)/1.2 var(--serif); color: var(--green); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; overflow-wrap: anywhere; }
+  footer { font: 400 12px/1.6 var(--mono); color: var(--faint); padding-top: 32px; border-top: 1px solid var(--rule); }
+
+  @media (max-width: 860px) {
+    .wrap { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .rail { position: static; min-height: 0; padding-block: 40px 8px; }
+    .portrait { max-width: 260px; }
+    nav { display: none; }
+    .links { margin-top: 0; }
+    main { padding-block: 48px 64px; gap: 64px; }
+  }
+  @media (max-width: 520px) {
+    .job, .edu > div { grid-template-columns: minmax(0, 1fr); }
+    .edu .v { margin-top: 2px; }
+    .feats li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+    .feats .v { text-align: left; }
+  }
+</style>
+
+<div class="wrap">
+  <aside class="rail">
+    <img class="portrait" src="shrey.jpg" alt="Shrey sitting cross-legged by the window of a skyscraper observation deck, with city towers far below" width="800" height="1000">
+    <div>
+      <h1>Shrey <em>Dubey</em></h1>
+      <p class="role">Engineer. Distributed storage, trading infrastructure, and a brokerage I took live on HKEX.</p>
+    </div>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#cp">Competitive programming</a></li>
+        <li><a href="#teaching">Teaching</a></li>
+        <li><a href="#papers">Papers</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="links">
+      <a href="https://www.linkedin.com/in/shrey-dubey-330861107/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://codeforces.com/profile/shreyd" target="_blank" rel="noopener">Codeforces</a>
+      <a href="https://www.codechef.com/users/shreyd1234" target="_blank" rel="noopener">CodeChef</a>
+      <a href="https://linktr.ee/shreyd" target="_blank" rel="noopener">Linktree</a>
+    </div>
+  </aside>
+
+  <main>
+    <section id="about">
+      <h2>About</h2>
+      <p class="lede">I like working on the parts of a system that everything else depends on: <em>storage, networks</em>, and the plumbing between a trading system and an exchange.</p>
+      <p>Most recently I ran the Hong Kong brokerage at <strong>Atomic Vaults</strong>, which meant working on everything from exchange connectivity to the back office. Before that I worked on <strong>Rubrik</strong>'s distributed filesystem, and on trading infrastructure at <strong>Quadeye</strong> and <strong>Tower Research Capital</strong>.</p>
+      <p>I studied Computer Engineering at Delhi Technological University and spent most of college doing competitive programming, which I still enjoy. I taught it for a while too.</p>
+    </section>
+
+    <section id="work">
+      <h2>Work</h2>
+      <div class="jobs">
+        <article class="job">
+          <div class="when">Apr — Sep 2026</div>
+          <div>
+            <h3>Head of HK Brokerage <span>· Atomic Vaults</span></h3>
+            <div class="team">Backed by Founders Fund &amp; ARK Invest</div>
+            <ul>
+              <li>Owned the Hong Kong brokerage end to end: infrastructure, exchange connectivity and day-to-day operations.</li>
+              <li>Built FIX connectivity to HKEX and oversaw installation of our co-located servers for direct exchange access.</li>
+              <li>Built the brokerage stack from scratch for B2B and B2C clients, with a back office built to the SFC's requirements.</li>
+              <li>Grew the brokerage from 250 users to 50,000+ active traders and over US$100M in AUM.</li>
+            </ul>
+            <div class="tags"><span>FIX</span><span>HKEX</span><span>colocation</span><span>SFC</span></div>
+          </div>
+        </article>
+        <article class="job">
+          <div class="when">Feb 2025 —<br>Jun 2026</div>
+          <div>
+            <h3>Software Engineer II <span>· Rubrik</span></h3>
+            <div class="team">Internal Filesystem</div>
+            <ul>
+              <li>Worked on an in-house distributed filesystem storing exabytes across 1,000+ nodes, serving over 1M requests per second at 99.998% uptime.</li>
+              <li>Reed–Solomon erasure coding: when a node fails, data is rebuilt on the fly and reads keep being served.</li>
+              <li>Improved chunk rebalancing across nodes and disks so every disk carries an even share of I/O and none becomes a bottleneck.</li>
+              <li>Cut P99 latency by speeding up chain lookups in deduplication paths; fixed memory leaks and patched libfuse for concurrency.</li>
+            </ul>
+            <div class="tags"><span>C++</span><span>erasure coding</span><span>libfuse</span></div>
+          </div>
+        </article>
+        <article class="job">
+          <div class="when">Jun 2023 —<br>Feb 2025</div>
+          <div>
+            <h3>Software Engineer <span>· Quadeye</span></h3>
+            <div class="team">Trading infrastructure</div>
+            <ul>
+              <li>Built a fan-out file distribution system on rsync for every co-located trading server: each file goes to the best-connected server in a region, which passes it on to 8 more. Sync time fell from 2 minutes to 11 seconds.</li>
+              <li>Cut tick-data sync latency by up to 90% through network optimizations.</li>
+              <li>Onboarded the Brazilian exchange onto our trading system.</li>
+              <li>Built risk and PnL monitoring tools, and worked on the scheduler that runs strategies and ticker plants on exchange boxes.</li>
+            </ul>
+            <div class="tags"><span>C++</span><span>Python</span><span>networking</span></div>
+          </div>
+        </article>
+        <article class="job">
+          <div class="when">Jan — Jun 2023</div>
+          <div>
+            <h3>Core Engineering Intern <span>· Tower Research Capital</span></h3>
+            <ul>
+              <li>Built a network path finder that analyses line data to pick optimal routes for large tick-data transfers.</li>
+              <li>Wrote a low-latency, memory-efficient Go client that tracks switch usage by trading teams.</li>
+              <li>Improved the org-wide deployment management software.</li>
+            </ul>
+            <div class="tags"><span>Go</span><span>networking</span></div>
+          </div>
+        </article>
+        <article class="job">
+          <div class="when">May — Jul 2022</div>
+          <div>
+            <h3>Software Engineering Intern <span>· Google</span></h3>
+            <div class="team">Discover Ads: User Value</div>
+            <ul>
+              <li>Designed and built a tool for launch-metrics report generation and progress tracking.</li>
+            </ul>
+            <div class="tags"><span>Angular</span><span>Python</span><span>Protobuf</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="cp">
+      <h2>Competitive programming</h2>
+      <div class="rating" aria-label="Codeforces rating 2055 peak, Candidate Master">
+        <div class="rating-head">
+          <div class="big">2055<small>CODEFORCES · PEAK</small></div>
+          <div class="rank">Candidate Master</div>
+        </div>
+        <div class="scale" id="scale"></div>
+        <div class="ticks" id="ticks"></div>
+        <div class="legend"><span><b>▮</b> peak 2055</span><span>│ current 1930</span><span>handle <a href="https://codeforces.com/profile/shreyd" target="_blank" rel="noopener">shreyd</a></span></div>
+      </div>
+      <ul class="feats">
+        <li><span>Google Kick Start, Round A 2022</span><span class="v">#85 global · #19 India</span></li>
+        <li><span>ICPC Asia-Amritapuri Regionals <span class="s">— rank 2 at DTU</span></span><span class="v">2020–21, 2021–22</span></li>
+        <li><span>CodeChef <span class="s">— shreyd1234</span></span><span class="v">5★ · 2090</span></li>
+        <li><span>JEE Advanced</span><span class="v">AIR 3651</span></li>
+      </ul>
+    </section>
+
+    <section id="teaching">
+      <h2>Teaching &amp; problem setting</h2>
+      <ul class="feats">
+        <li><span>HackerEarth <span class="s">— problem setter and tester</span></span><span class="v">2021–22</span></li>
+        <li><span>GeeksforGeeks <span class="s">— competitive programming instructor</span></span><span class="v">2021–22</span></li>
+        <li><span>Relevel by Unacademy <span class="s">— teaching assistant, frontend</span></span><span class="v">2021–22</span></li>
+        <li><span>Unacademy <span class="s">— competitive programming mentor</span></span><span class="v">2021</span></li>
+      </ul>
+    </section>
+
+    <section id="papers">
+      <h2>Papers</h2>
+      <ul class="feats">
+        <li><a href="https://ieeexplore.ieee.org/document/10541847" target="_blank" rel="noopener">Early Diabetic Retinopathy Detection using Data Augmentation Techniques and DenseNet-121</a><span class="v">IEEE</span></li>
+        <li><a href="https://www.researchgate.net/publication/358052946_Post_recovery_Covid-19_patients_Factor_affecting_oxygen_saturation_and_complication_in_them" target="_blank" rel="noopener">Post-recovery COVID-19 patients: factors affecting oxygen saturation and complications</a><span class="v">ResearchGate</span></li>
+      </ul>
+    </section>
+
+    <section id="education">
+      <h2>Education</h2>
+      <div class="edu">
+        <div><div class="when">2019 — 2023</div><div><h3>Delhi Technological University</h3><div class="sub">B.Tech, Computer Engineering</div></div><div class="v">9.12 CGPA</div></div>
+        <div><div class="when">2019</div><div><h3>Delhi Public School, R.K. Puram</h3><div class="sub">Class XII, PCM + Computer Science</div></div><div class="v">95.75%</div></div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <h2>Contact</h2>
+      <p class="lede">Storage, trading systems, or a hard problem you want a second pair of eyes on: write to me.</p>
+      <a class="mail" href="mailto:wshrey09@gmail.com">wshrey09@gmail.com</a>
+    </section>
+
+    <footer>© 2026 Shrey Dubey · Bengaluru</footer>
+  </main>
+</div>
+
+<script>
+  // Codeforces tier scale, 800 → 3000
+  (function () {
+    var lo = 800, hi = 3000, peak = 2055, cur = 1930;
+    var tiers = [[800,1200,'newbie'],[1200,1400,'pupil'],[1400,1600,'specialist'],[1600,1900,'expert'],[1900,2100,'cm'],[2100,2400,'master'],[2400,3000,'gm']];
+    var pct = function (v) { return ((v - lo) / (hi - lo) * 100).toFixed(3) + '%'; };
+    var scale = document.getElementById('scale'), ticks = document.getElementById('ticks');
+    tiers.forEach(function (t) {
+      var i = document.createElement('i');
+      i.style.width = ((t[1] - t[0]) / (hi - lo) * 100) + '%';
+      i.style.background = 'var(--t-' + t[2] + ')';
+      i.title = t[2] === 'cm' ? 'candidate master' : t[2] === 'gm' ? 'grandmaster' : t[2];
+      scale.appendChild(i);
+    });
+    [[cur,'mark cur'],[peak,'mark']].forEach(function (m) {
+      var d = document.createElement('div'); d.className = m[1]; d.style.left = pct(m[0]); scale.appendChild(d);
+    });
+    [800,1200,1600,2100,2400,3000].forEach(function (v) {
+      var s = document.createElement('span'); s.textContent = v; s.style.left = pct(v); ticks.appendChild(s);
+    });
+    // highlight the section in view
+    var links = document.querySelectorAll('nav a');
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (e.isIntersecting) links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); });
+        });
+      }, { rootMargin: '-40% 0px -55% 0px' });
+      document.querySelectorAll('main section').forEach(function (s) { io.observe(s); });
+    }
+  })();
+</script>
+
+</html>
